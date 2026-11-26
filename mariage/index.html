@@ -439,6 +439,8 @@ button, input, textarea, select { font: inherit; color: inherit; }
 @media (min-width: 860px) { .venue__text { text-align: left; } .venue__text .actions { justify-content: flex-start; } }
 .venue__name { margin: 0; font-family: var(--font-title); font-weight: 500; font-size: clamp(2rem, 7vw, 2.8rem); line-height: 1.1; color: var(--rose-deep); }
 .venue__city { margin: .4rem 0 1.2rem; font-size: .74rem; letter-spacing: .3em; text-transform: uppercase; color: var(--gold-deep); }
+.venue__code { margin: -.4rem 0 1.2rem; font-size: .85rem; color: var(--muted); }
+.venue__code strong { font-weight: 500; color: var(--rose-deep); letter-spacing: .06em; }
 .venue__desc { margin: 0 auto; max-width: 420px; color: var(--muted); }
 @media (min-width: 860px) { .venue__desc { margin: 0; } }
 .venue__text .actions { margin-top: 2rem; }
@@ -817,9 +819,10 @@ textarea.input { resize: vertical; min-height: 96px; line-height: 1.5; }
       <div class="venue__text reveal" data-delay="1">
         <h3 class="venue__name">Ksar Amirate</h3>
         <p class="venue__city">Khouribga · Maroc</p>
+        <p class="venue__code">Code de localisation : <strong>V4X9+8JG</strong></p>
         <p class="venue__desc">Nous serons heureux de vous accueillir dès 19h00 pour célébrer ensemble cette soirée sous le signe de l'amour et de la tradition.</p>
         <div class="actions">
-          <a class="btn" id="maps-btn" href="https://www.google.com/maps/dir/?api=1&amp;destination=Ksar%20Amirate%2C%20Khouribga%2C%20Maroc" target="_blank" rel="noopener">
+          <a class="btn" id="maps-btn" href="https://www.google.com/maps/dir/?api=1&amp;destination=V4X9%2B8JG%2C%20Khouribga%2C%20Maroc" target="_blank" rel="noopener">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>
             Itinéraire
           </a>
@@ -831,7 +834,7 @@ textarea.input { resize: vertical; min-height: 96px; line-height: 1.5; }
           <p class="map-frame__placeholder" aria-hidden="true">Chargement de la carte…</p>
           <!-- La carte est chargée à l'approche de la section (data-src) pour la performance -->
           <iframe id="map" title="Carte : Ksar Amirate, Khouribga" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
-                  data-src="https://www.google.com/maps?q=Ksar%20Amirate%2C%20Khouribga%2C%20Maroc&amp;z=14&amp;output=embed"></iframe>
+                  data-src="https://www.google.com/maps?q=V4X9%2B8JG%2C%20Khouribga%2C%20Maroc&amp;z=16&amp;output=embed"></iframe>
         </div>
       </div>
     </div>
@@ -1034,7 +1037,7 @@ document.getElementById("ics-btn").addEventListener("click", () => {
     "DTSTART:" + fmt(CONFIG.start),
     "DTEND:" + fmt(CONFIG.end),
     "SUMMARY:" + esc("Mariage d'Amine & Hind"),
-    "LOCATION:" + esc(CONFIG.venue),
+    "LOCATION:" + esc(CONFIG.venue + " (V4X9+8JG)"),
     "DESCRIPTION:" + esc("Amine & Hind ont la joie de vous convier à leur mariage.\nAccueil à 19h00 au Ksar Amirate, Khouribga.\nRSVP : +33 6 29 15 59 04"),
     "BEGIN:VALARM", "TRIGGER:-P1D", "ACTION:DISPLAY", "DESCRIPTION:" + esc("Mariage d'Amine & Hind demain"), "END:VALARM",
     "END:VEVENT", "END:VCALENDAR"
