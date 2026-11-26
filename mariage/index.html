@@ -538,31 +538,7 @@ textarea.input { resize: vertical; min-height: 96px; line-height: 1.5; }
 .footer .shimmer { background-image: linear-gradient(100deg, var(--gold) 0%, var(--gold) 30%, var(--gold-soft) 44%, var(--gold-light) 50%, var(--gold-soft) 56%, var(--gold) 70%, var(--gold) 100%); }
 
 /* =====================================================================
-   12. BOUTON MUSIQUE
-   ===================================================================== */
-.music-btn {
-  position: fixed; right: max(1rem, env(safe-area-inset-right)); bottom: max(1rem, env(safe-area-inset-bottom)); z-index: 60;
-  width: 52px; height: 52px; border-radius: 50%;
-  display: grid; place-items: center; cursor: pointer;
-  border: 1px solid rgba(201,169,97,.7);
-  background: rgba(180,88,122,.94); color: #FFF4F6;
-  box-shadow: 0 10px 30px -10px rgba(0,0,0,.45);
-  -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
-  opacity: 0; transform: translateY(12px); pointer-events: none;
-  transition: opacity .8s var(--ease) 2.6s, transform .8s var(--ease) 2.6s, background .3s;
-}
-.is-open .music-btn { opacity: 1; transform: none; pointer-events: auto; }
-.music-btn svg { width: 22px; height: 22px; }
-.music-btn .bars { display: none; gap: 3px; align-items: flex-end; height: 18px; }
-.music-btn .bars i { width: 3px; background: currentColor; border-radius: 2px; animation: eq 1.1s ease-in-out infinite; }
-.music-btn .bars i:nth-child(2) { animation-delay: -.3s; }
-.music-btn .bars i:nth-child(3) { animation-delay: -.6s; }
-.music-btn[aria-pressed="true"] svg { display: none; }
-.music-btn[aria-pressed="true"] .bars { display: flex; }
-@keyframes eq { 0%, 100% { height: 5px; } 50% { height: 18px; } }
-
-/* =====================================================================
-   13. MOUVEMENT RÉDUIT
+   12. MOUVEMENT RÉDUIT
    ===================================================================== */
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
@@ -920,12 +896,6 @@ textarea.input { resize: vertical; min-height: 96px; line-height: 1.5; }
   <p class="footer__date reveal" data-delay="3">09 · 01 · 2027</p>
 </footer>
 
-<!-- Bouton musique d'ambiance (désactivée par défaut) -->
-<button class="music-btn" id="music-btn" type="button" aria-pressed="false" aria-label="Activer la musique d'ambiance">
-  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M9 18V5l11-2v13"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="17.5" cy="16" r="2.5"/></svg>
-  <span class="bars" aria-hidden="true"><i></i><i></i><i></i></span>
-</button>
-
 <script>
 /* =====================================================================
    CONFIGURATION — modifiez ici les informations de l'événement
@@ -935,9 +905,7 @@ const CONFIG = {
   start:    "2027-01-09T19:00:00+01:00", // heure du Maroc (UTC+1)
   end:      "2027-01-10T03:00:00+01:00",
   venue:    "Kasr El Amira, Khouribga, Maroc",
-  whatsapp: "33629155904",               // format international, sans + ni espaces
-  musicUrl: ""                           // optionnel : chemin vers un fichier audio (ex. "musique.mp3").
-                                         // Vide = ambiance générée par le navigateur.
+  whatsapp: "33629155904"                // format international, sans + ni espaces
 };
 
 const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -1176,104 +1144,6 @@ function startParticles() {
   });
 }
 
-/* ---------------------------------------------------------------------
-   7. Musique d'ambiance
-   Par défaut : petite mélodie douce générée (mode Hijaz, à la manière d'un oud)
-   avec Web Audio — aucun fichier requis. Renseignez CONFIG.musicUrl pour
-   utiliser votre propre morceau.
-   --------------------------------------------------------------------- */
-(function music() {
-  const btn = document.getElementById("music-btn");
-  let playing = false, engine = null;
-
-  function fileEngine(src) {
-    const audio = new Audio(src); audio.loop = true; audio.volume = 0;
-    let fade;
-    const ramp = (to, done) => {
-      clearInterval(fade);
-      fade = setInterval(() => {
-        const v = audio.volume + (to > audio.volume ? 0.05 : -0.05);
-        audio.volume = Math.max(0, Math.min(1, v));
-        if (Math.abs(audio.volume - to) < 0.06) { audio.volume = to; clearInterval(fade); done && done(); }
-      }, 80);
-    };
-    return {
-      play()  { audio.play().then(() => ramp(0.6)).catch(() => {}); },
-      pause() { ramp(0, () => audio.pause()); }
-    };
-  }
-
-  function synthEngine() {
-    const AC = window.AudioContext || window.webkitAudioContext;
-    if (!AC) return null;
-    const ctx = new AC();
-    const master = ctx.createGain(); master.gain.value = 0; master.connect(ctx.destination);
-
-    // Réverbération synthétique
-    const verb = ctx.createConvolver();
-    const len = ctx.sampleRate * 3.5, ir = ctx.createBuffer(2, len, ctx.sampleRate);
-    for (let c = 0; c < 2; c++) { const d = ir.getChannelData(c); for (let i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, 2.6); }
-    verb.buffer = ir;
-    const wet = ctx.createGain(); wet.gain.value = 0.55; verb.connect(wet).connect(master);
-
-    // Bourdon (ré + la) avec léger filtre mouvant
-    const droneF = ctx.createBiquadFilter(); droneF.type = "lowpass"; droneF.frequency.value = 500;
-    const droneG = ctx.createGain(); droneG.gain.value = 0.05;
-    droneF.connect(droneG); droneG.connect(master); droneG.connect(verb);
-    [73.42, 110, 146.83].forEach((f, i) => {
-      const o = ctx.createOscillator(); o.type = i === 1 ? "triangle" : "sine"; o.frequency.value = f; o.detune.value = (i - 1) * 4;
-      o.connect(droneF); o.start();
-    });
-    const lfo = ctx.createOscillator(), lfoG = ctx.createGain();
-    lfo.frequency.value = 0.05; lfoG.gain.value = 220; lfo.connect(lfoG).connect(droneF.frequency); lfo.start();
-
-    // Notes pincées — gamme Hijaz sur ré
-    const scale = [293.66, 311.13, 369.99, 392.0, 440.0, 466.16, 523.25, 587.33, 622.25, 739.99];
-    let idx = 4, timer = null;
-    function pluck(freq, t) {
-      const g = ctx.createGain(), f = ctx.createBiquadFilter();
-      f.type = "lowpass"; f.frequency.setValueAtTime(2600, t); f.frequency.exponentialRampToValueAtTime(500, t + 1.2);
-      g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(0.16, t + 0.008); g.gain.exponentialRampToValueAtTime(0.0001, t + 2.4);
-      [[ "triangle", 1 ], [ "sine", 2 ]].forEach(([type, mul]) => {
-        const o = ctx.createOscillator(); o.type = type; o.frequency.value = freq * mul;
-        o.connect(f); o.start(t); o.stop(t + 2.5);
-      });
-      f.connect(g); g.connect(master); g.connect(verb);
-    }
-    function loop() {
-      const steps = [-2, -1, -1, 1, 1, 2, 0];
-      idx = Math.max(0, Math.min(scale.length - 1, idx + steps[Math.floor(Math.random() * steps.length)]));
-      const t = ctx.currentTime + 0.05;
-      pluck(scale[idx], t);
-      if (Math.random() < 0.25) pluck(scale[idx] / 2, t + 0.18); // ornement grave
-      timer = setTimeout(loop, 700 + Math.random() * 1500);
-    }
-    return {
-      play() {
-        ctx.resume();
-        master.gain.cancelScheduledValues(ctx.currentTime);
-        master.gain.setTargetAtTime(0.5, ctx.currentTime, 1.2);
-        if (!timer) loop();
-      },
-      pause() {
-        master.gain.cancelScheduledValues(ctx.currentTime);
-        master.gain.setTargetAtTime(0, ctx.currentTime, 0.35);
-        clearTimeout(timer); timer = null;
-        setTimeout(() => { if (!playing) ctx.suspend(); }, 1500);
-      }
-    };
-  }
-
-  btn.addEventListener("click", () => {
-    if (!engine) engine = CONFIG.musicUrl ? fileEngine(CONFIG.musicUrl) : synthEngine();
-    if (!engine) return;
-    playing = !playing;
-    playing ? engine.play() : engine.pause();
-    btn.setAttribute("aria-pressed", String(playing));
-    btn.setAttribute("aria-label", playing ? "Couper la musique d'ambiance" : "Activer la musique d'ambiance");
-  });
-  document.addEventListener("visibilitychange", () => { if (document.hidden && playing) btn.click(); });
-})();
 </script>
 </body>
 </html>
