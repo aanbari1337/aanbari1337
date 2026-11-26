@@ -5,11 +5,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Amine &amp; Hind · Mariage · 9 janvier 2027</title>
 <meta name="description" content="Amine &amp; Hind ont la joie de vous convier à leur mariage le samedi 9 janvier 2027 à 19h00, au Ksar Amirate, Khouribga.">
-<meta name="theme-color" content="#0B3F31">
+<meta name="theme-color" content="#F4C2CE">
 <meta property="og:title" content="Amine &amp; Hind · Mariage">
 <meta property="og:description" content="Samedi 9 janvier 2027 · 19h00 · Ksar Amirate, Khouribga">
 <meta property="og:type" content="website">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-50 -50 100 100'%3E%3Cg fill='%230B3F31' stroke='%23C9A961' stroke-width='4'%3E%3Crect x='-30' y='-30' width='60' height='60'/%3E%3Crect x='-30' y='-30' width='60' height='60' transform='rotate(45)'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-50 -50 100 100'%3E%3Cg fill='%23F4C2CE' stroke='%23B08A45' stroke-width='4'%3E%3Crect x='-30' y='-30' width='60' height='60'/%3E%3Crect x='-30' y='-30' width='60' height='60' transform='rotate(45)'/%3E%3C/g%3E%3C/svg%3E">
 
 <!-- Typographies : Cormorant Garamond (titres), Great Vibes (prénoms), Jost (texte courant) -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -22,20 +22,22 @@
    ===================================================================== */
 :root {
   /* Palette */
-  --ivory:        #FAF6EE;
-  --cream:        #F2EADA;
-  --sand:         #E7DCC6;
-  --emerald:      #0E4A3A;
-  --emerald-deep: #0B3F31;
-  --emerald-ink:  #072A21;
+  --ivory:        #FFF8F6;   /* blanc rosé (fond) */
+  --cream:        #FCEDEF;
+  --sand:         #F5DDE1;
+  --pink:         #F4C2CE;   /* rose bébé — couleur principale */
+  --pink-soft:    #FADCE3;
+  --pink-deep:    #E8A9B9;
+  --rose:         #B4587A;   /* vieux rose — boutons, accents lisibles */
+  --rose-deep:    #8A3A5A;   /* titres */
+  --rose-ink:     #5C2540;   /* prune profonde — pied de page */
   --gold:         #C9A961;
   --gold-soft:    #E3CD96;
   --gold-light:   #FFF4D6;
   --gold-deep:    #8A6A2E;
-  --terracotta:   #B86B4B;
   --bordeaux:     #7A2E3A;
-  --ink:          #1E2925;
-  --muted:        #56615C;
+  --ink:          #3B2630;
+  --muted:        #7A5F68;
 
   /* Typographies */
   --font-title:  "Cormorant Garamond", "Times New Roman", serif;
@@ -113,16 +115,16 @@ button, input, textarea, select { font: inherit; color: inherit; }
   position: relative; flex: 1 1 50%; height: 100%;
   background:
     radial-gradient(ellipse at 50% 30%, rgba(201,169,97,.10), transparent 60%),
-    linear-gradient(180deg, var(--emerald) 0%, var(--emerald-deep) 55%, var(--emerald-ink) 100%);
-  box-shadow: inset 0 0 0 10px var(--emerald-ink), inset 0 0 0 11px rgba(201,169,97,.55), inset 0 0 80px rgba(0,0,0,.35);
+    linear-gradient(180deg, var(--pink-soft) 0%, var(--pink) 55%, var(--pink-deep) 100%);
+  box-shadow: inset 0 0 0 10px var(--pink-deep), inset 0 0 0 11px rgba(176,138,69,.7), inset 0 0 80px rgba(138,58,90,.15);
   transition: transform 2s var(--ease-door), opacity .7s ease 1.5s;
   backface-visibility: hidden;
   will-change: transform;
 }
 .gate__door--left  { transform-origin: left center; }
 .gate__door--right { transform-origin: right center; }
-.gate__door--left  { box-shadow: inset 0 0 0 10px var(--emerald-ink), inset 0 0 0 11px rgba(201,169,97,.55), inset -18px 0 40px rgba(0,0,0,.35); }
-.gate__door--right { box-shadow: inset 0 0 0 10px var(--emerald-ink), inset 0 0 0 11px rgba(201,169,97,.55), inset 18px 0 40px rgba(0,0,0,.35); }
+.gate__door--left  { box-shadow: inset 0 0 0 10px var(--pink-deep), inset 0 0 0 11px rgba(176,138,69,.7), inset -18px 0 40px rgba(138,58,90,.18); }
+.gate__door--right { box-shadow: inset 0 0 0 10px var(--pink-deep), inset 0 0 0 11px rgba(176,138,69,.7), inset 18px 0 40px rgba(138,58,90,.18); }
 
 /* Clous dorés le long des bords */
 .gate__door::before, .gate__door::after {
@@ -141,8 +143,8 @@ button, input, textarea, select { font: inherit; color: inherit; }
 
 .door-handle {
   position: absolute; top: 72%; width: 30px; height: 30px;
-  border: 2px solid var(--gold); border-radius: 50%;
-  box-shadow: 0 2px 6px rgba(0,0,0,.4), inset 0 0 0 3px rgba(0,0,0,.15);
+  border: 2px solid var(--gold-deep); border-radius: 50%;
+  box-shadow: 0 2px 6px rgba(92,37,64,.3), inset 0 0 0 3px rgba(0,0,0,.15);
 }
 .door-handle::before {
   content: ""; position: absolute; left: 50%; top: -14px; width: 12px; height: 12px;
@@ -163,9 +165,9 @@ button, input, textarea, select { font: inherit; color: inherit; }
   pointer-events: auto;
   position: relative; width: 128px; height: 128px; border-radius: 50%;
   border: 0; cursor: pointer; padding: 0;
-  background: radial-gradient(circle at 35% 30%, #155a47, var(--emerald-ink) 75%);
-  box-shadow: 0 0 0 1px var(--gold), 0 0 0 6px var(--emerald-ink), 0 0 0 7px rgba(201,169,97,.6), 0 18px 40px rgba(0,0,0,.45);
-  color: var(--gold-soft);
+  background: radial-gradient(circle at 35% 30%, #FFFFFF, var(--pink-soft) 75%);
+  box-shadow: 0 0 0 1px var(--gold), 0 0 0 6px var(--pink-deep), 0 0 0 7px rgba(176,138,69,.7), 0 18px 40px rgba(92,37,64,.3);
+  color: var(--rose-deep);
   font-family: var(--font-script); font-size: 2.6rem; line-height: 1;
   transition: transform .4s var(--ease), box-shadow .4s var(--ease);
 }
@@ -175,8 +177,8 @@ button, input, textarea, select { font: inherit; color: inherit; }
 .gate__hint {
   margin: 0; text-align: center;
   font-size: .72rem; letter-spacing: .32em; text-transform: uppercase;
-  color: var(--gold-soft);
-  padding: .7rem 1.4rem; background: rgba(7,42,33,.88); box-shadow: 0 0 0 1px rgba(201,169,97,.35);
+  color: var(--rose-deep);
+  padding: .7rem 1.2rem; white-space: nowrap; background: rgba(255,248,246,.92); box-shadow: 0 0 0 1px rgba(201,169,97,.35);
   animation: breathe 2.8s ease-in-out infinite;
 }
 .gate__hint small { display: block; letter-spacing: .18em; opacity: .75; font-size: .68rem; margin-top: .3rem; text-transform: none; font-style: italic; font-family: var(--font-title); font-size: 1rem; }
@@ -264,7 +266,7 @@ button, input, textarea, select { font: inherit; color: inherit; }
 .hero__content .eyebrow { font-size: .62rem; letter-spacing: .26em; max-width: 19em; margin: 0 auto; line-height: 1.9; }
 .hero__date {
   margin: 1.4rem 0 0; flex-direction: column; gap: .55rem !important;
-  font-size: .7rem; letter-spacing: .26em; text-transform: uppercase; color: var(--emerald);
+  font-size: .7rem; letter-spacing: .26em; text-transform: uppercase; color: var(--rose);
   display: flex; align-items: center; gap: .8rem; flex-wrap: wrap; justify-content: center;
 }
 .hero__date i { width: 5px; height: 5px; background: var(--gold); transform: rotate(45deg); display: inline-block; }
@@ -287,8 +289,9 @@ button, input, textarea, select { font: inherit; color: inherit; }
    5. SECTIONS — structure commune
    ===================================================================== */
 .section { position: relative; padding: var(--section-y) var(--gutter); }
-.section--cream { background: rgba(242, 234, 218, .82); }
-.section--emerald { background: var(--emerald-deep); color: var(--ivory); overflow: hidden; }
+.section--cream { background: rgba(252, 237, 239, .85); }
+.section--pink { background: var(--pink); color: var(--ink); overflow: hidden; }
+.section--pink .countdown__rosette { color: #FFFFFF; opacity: .4; }
 .wrap { max-width: 1080px; margin: 0 auto; }
 
 .sec-head { text-align: center; margin: 0 auto clamp(2.8rem, 7vw, 4.2rem); max-width: 640px; }
@@ -300,12 +303,12 @@ button, input, textarea, select { font: inherit; color: inherit; }
   margin: .5rem 0 0;
   font-family: var(--font-title); font-weight: 400;
   font-size: clamp(2.2rem, 8vw, 3.4rem); line-height: 1.08; letter-spacing: -.005em;
-  color: var(--emerald-deep);
+  color: var(--rose-deep);
 }
 .sec-title em { font-style: italic; color: var(--gold-deep); }
-.section--emerald .sec-num, .section--emerald .eyebrow { color: var(--gold-soft); }
-.section--emerald .sec-title { color: var(--ivory); }
-.section--emerald .sec-title em { color: var(--gold-soft); }
+.section--pink .sec-num, .section--pink .eyebrow { color: var(--rose-deep); }
+.section--pink .sec-title { color: var(--rose-ink); }
+.section--pink .sec-title em { color: var(--rose); }
 
 /* Ornement arabesque qui se dessine */
 .ornament { width: min(240px, 70%); height: auto; margin: 1.4rem auto 0; color: var(--gold); overflow: visible; }
@@ -338,7 +341,7 @@ button, input, textarea, select { font: inherit; color: inherit; }
   display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: clamp(1rem, 4vw, 2.5rem);
   max-width: 560px;
 }
-.story__name { font-family: var(--font-script); font-size: clamp(2.6rem, 10vw, 3.8rem); line-height: 1.1; color: var(--emerald-deep); }
+.story__name { font-family: var(--font-script); font-size: clamp(2.6rem, 10vw, 3.8rem); line-height: 1.1; color: var(--rose-deep); }
 .story__name:first-child { text-align: right; }
 .story__name:last-child  { text-align: left; }
 .story__star { width: 42px; height: 42px; color: var(--gold); }
@@ -354,7 +357,7 @@ button, input, textarea, select { font: inherit; color: inherit; }
   padding: 3.2rem 1.6rem 2.4rem;
   background: var(--ivory);
   border-radius: 999px 999px var(--radius) var(--radius) / 170px 170px var(--radius) var(--radius);
-  box-shadow: 0 1px 0 rgba(138,106,46,.12), 0 24px 50px -30px rgba(11,63,49,.35);
+  box-shadow: 0 1px 0 rgba(138,106,46,.12), 0 24px 50px -30px rgba(138,58,90,.35);
   transition: transform .6s var(--ease), box-shadow .6s var(--ease);
 }
 .card::before {
@@ -362,12 +365,12 @@ button, input, textarea, select { font: inherit; color: inherit; }
   border: 1px solid rgba(201,169,97,.55);
   border-radius: inherit;
 }
-.card:hover { transform: translateY(-4px); box-shadow: 0 1px 0 rgba(138,106,46,.12), 0 34px 60px -30px rgba(11,63,49,.45); }
+.card:hover { transform: translateY(-4px); box-shadow: 0 1px 0 rgba(138,106,46,.12), 0 34px 60px -30px rgba(138,58,90,.45); }
 .card__icon { width: 46px; height: 46px; margin: 0 auto 1.2rem; color: var(--gold-deep); }
 .card__label { margin: 0; font-size: .68rem; letter-spacing: .32em; text-transform: uppercase; color: var(--muted); }
 .card__value {
   margin: .5rem 0 .35rem;
-  font-family: var(--font-title); font-weight: 500; font-size: 1.7rem; line-height: 1.15; color: var(--emerald-deep);
+  font-family: var(--font-title); font-weight: 500; font-size: 1.7rem; line-height: 1.15; color: var(--rose-deep);
 }
 .card__sub { margin: 0; font-family: var(--font-title); font-style: italic; font-size: 1.1rem; color: var(--muted); }
 
@@ -375,7 +378,7 @@ button, input, textarea, select { font: inherit; color: inherit; }
 
 /* Boutons */
 .btn {
-  --b: var(--emerald-deep);
+  --b: var(--rose-deep);
   position: relative; display: inline-flex; align-items: center; justify-content: center; gap: .7rem;
   min-height: 50px; padding: .85rem 1.7rem;
   border: 1px solid var(--b); border-radius: 999px;
@@ -392,9 +395,9 @@ button, input, textarea, select { font: inherit; color: inherit; }
 }
 .btn:hover::after { left: 130%; }
 .btn:hover { transform: translateY(-1px); }
-.btn--ghost { background: transparent; color: var(--emerald-deep); border-color: rgba(11,63,49,.35); }
-.btn--ghost:hover { border-color: var(--emerald-deep); }
-.btn--gold { --b: var(--gold); color: var(--emerald-ink); }
+.btn--ghost { background: transparent; color: var(--rose-deep); border-color: rgba(138,58,90,.35); }
+.btn--ghost:hover { border-color: var(--rose-deep); }
+.btn--gold { --b: var(--gold); color: var(--rose-ink); }
 .btn--gold:hover { background: var(--gold-soft); border-color: var(--gold-soft); }
 
 /* =====================================================================
@@ -414,18 +417,18 @@ button, input, textarea, select { font: inherit; color: inherit; }
 .cd__unit { position: relative; padding: 1.2rem 0 .4rem; }
 .cd__unit + .cd__unit::before {
   content: ""; position: absolute; left: calc(-1 * clamp(.2rem, 1.25vw, .7rem)); top: 38%; width: 5px; height: 5px;
-  background: var(--gold); transform: translate(-50%, -50%) rotate(45deg); opacity: .7;
+  background: var(--gold-deep); transform: translate(-50%, -50%) rotate(45deg); opacity: .7;
 }
 .cd__num {
   display: block;
   font-family: var(--font-title); font-weight: 400; font-variant-numeric: lining-nums tabular-nums;
-  font-size: clamp(2.5rem, 12vw, 5.2rem); line-height: 1; color: var(--gold-soft);
+  font-size: clamp(2.5rem, 12vw, 5.2rem); line-height: 1; color: var(--rose-deep);
 }
 .cd__num.tick { animation: tick .7s var(--ease); }
 @keyframes tick { 0% { opacity: 0; transform: translateY(-.25em); filter: blur(3px); } 100% { opacity: 1; transform: none; filter: none; } }
-.cd__label { display: block; margin-top: .8rem; font-size: clamp(.56rem, 2.2vw, .7rem); letter-spacing: .3em; text-transform: uppercase; color: rgba(250,246,238,.75); }
-.cd__done { text-align: center; font-family: var(--font-script); font-size: clamp(2.4rem, 9vw, 3.6rem); color: var(--gold-soft); margin: 0; }
-.countdown__note { margin: 2.6rem 0 0; text-align: center; font-family: var(--font-title); font-style: italic; font-size: 1.2rem; color: rgba(250,246,238,.8); }
+.cd__label { display: block; margin-top: .8rem; font-size: clamp(.56rem, 2.2vw, .7rem); letter-spacing: .3em; text-transform: uppercase; color: rgba(92,37,64,.8); }
+.cd__done { text-align: center; font-family: var(--font-script); font-size: clamp(2.4rem, 9vw, 3.6rem); color: var(--rose-deep); margin: 0; }
+.countdown__note { margin: 2.6rem 0 0; text-align: center; font-family: var(--font-title); font-style: italic; font-size: 1.2rem; color: var(--rose-deep); }
 
 /* =====================================================================
    9. LIEU
@@ -434,7 +437,7 @@ button, input, textarea, select { font: inherit; color: inherit; }
 @media (min-width: 860px) { .venue { grid-template-columns: 1fr 1.15fr; gap: 4rem; } }
 .venue__text { text-align: center; }
 @media (min-width: 860px) { .venue__text { text-align: left; } .venue__text .actions { justify-content: flex-start; } }
-.venue__name { margin: 0; font-family: var(--font-title); font-weight: 500; font-size: clamp(2rem, 7vw, 2.8rem); line-height: 1.1; color: var(--emerald-deep); }
+.venue__name { margin: 0; font-family: var(--font-title); font-weight: 500; font-size: clamp(2rem, 7vw, 2.8rem); line-height: 1.1; color: var(--rose-deep); }
 .venue__city { margin: .4rem 0 1.2rem; font-size: .74rem; letter-spacing: .3em; text-transform: uppercase; color: var(--gold-deep); }
 .venue__desc { margin: 0 auto; max-width: 420px; color: var(--muted); }
 @media (min-width: 860px) { .venue__desc { margin: 0; } }
@@ -445,7 +448,7 @@ button, input, textarea, select { font: inherit; color: inherit; }
   padding: 10px;
   border-radius: 999px 999px var(--radius) var(--radius) / 220px 220px var(--radius) var(--radius);
   background: var(--ivory);
-  box-shadow: 0 0 0 1px rgba(201,169,97,.6), 0 30px 60px -30px rgba(11,63,49,.45);
+  box-shadow: 0 0 0 1px rgba(201,169,97,.6), 0 30px 60px -30px rgba(138,58,90,.45);
 }
 .map-frame__inner { position: relative; width: 100%; height: 100%; border-radius: inherit; overflow: hidden; background: var(--sand); }
 .map-frame iframe { width: 100%; height: 100%; border: 0; filter: saturate(.75) sepia(.12); }
@@ -461,7 +464,7 @@ button, input, textarea, select { font: inherit; color: inherit; }
   max-width: 620px; margin: 0 auto;
   padding: clamp(2.2rem, 7vw, 3.6rem) clamp(1.3rem, 6vw, 3.4rem);
   background: var(--ivory);
-  box-shadow: 0 0 0 1px rgba(201,169,97,.45), 0 0 0 8px var(--ivory), 0 0 0 9px rgba(201,169,97,.3), 0 40px 70px -40px rgba(11,63,49,.4);
+  box-shadow: 0 0 0 1px rgba(201,169,97,.45), 0 0 0 8px var(--ivory), 0 0 0 9px rgba(201,169,97,.3), 0 40px 70px -40px rgba(138,58,90,.4);
 }
 .field { margin: 0 0 1.8rem; border: 0; padding: 0; }
 .field label, .field legend {
@@ -488,7 +491,7 @@ textarea.input { resize: vertical; min-height: 96px; line-height: 1.5; }
   font-family: var(--font-title); font-size: 1.15rem; line-height: 1.2;
   transition: all .35s var(--ease);
 }
-.choice input:checked + span { background: var(--emerald-deep); border-color: var(--emerald-deep); color: var(--ivory); }
+.choice input:checked + span { background: var(--rose-deep); border-color: var(--rose-deep); color: var(--ivory); }
 .choice input:focus-visible + span { outline: 2px solid var(--gold-deep); outline-offset: 2px; }
 
 .stepper { display: flex; align-items: center; gap: 1rem; }
@@ -503,10 +506,10 @@ textarea.input { resize: vertical; min-height: 96px; line-height: 1.5; }
 .field.is-disabled { opacity: .4; }
 
 .form-status { min-height: 1.5em; margin: 1rem 0 0; text-align: center; font-size: .92rem; color: var(--bordeaux); }
-.form-status.ok { color: var(--emerald); }
+.form-status.ok { color: var(--rose); }
 .rsvp .btn { width: 100%; }
 .rsvp__note { margin: 1.1rem 0 0; text-align: center; font-size: .82rem; color: var(--muted); }
-.rsvp__note a { color: var(--emerald); text-decoration-color: var(--gold); text-underline-offset: 3px; }
+.rsvp__note a { color: var(--rose); text-decoration-color: var(--gold); text-underline-offset: 3px; }
 
 /* =====================================================================
    11. PIED DE PAGE
@@ -514,7 +517,7 @@ textarea.input { resize: vertical; min-height: 96px; line-height: 1.5; }
 .footer {
   position: relative; overflow: hidden; text-align: center;
   padding: var(--section-y) var(--gutter) calc(var(--section-y) * .7);
-  background: var(--emerald-ink); color: var(--ivory);
+  background: var(--rose-ink); color: var(--ivory);
 }
 .footer__star { width: 64px; height: 64px; margin: 0 auto 2rem; color: var(--gold); }
 .footer__star svg { width: 100%; height: 100%; animation: spin 50s linear infinite; }
@@ -532,7 +535,7 @@ textarea.input { resize: vertical; min-height: 96px; line-height: 1.5; }
   width: 52px; height: 52px; border-radius: 50%;
   display: grid; place-items: center; cursor: pointer;
   border: 1px solid rgba(201,169,97,.7);
-  background: rgba(11,63,49,.92); color: var(--gold-soft);
+  background: rgba(180,88,122,.94); color: #FFF4F6;
   box-shadow: 0 10px 30px -10px rgba(0,0,0,.45);
   -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
   opacity: 0; transform: translateY(12px); pointer-events: none;
@@ -574,8 +577,8 @@ textarea.input { resize: vertical; min-height: 96px; line-height: 1.5; }
   <defs>
     <!-- Motif zellige pour les portes -->
     <pattern id="zellige-door" width="22" height="22" patternUnits="userSpaceOnUse">
-      <rect width="22" height="22" fill="#0A3A2D"/>
-      <g fill="none" stroke="#C9A961" stroke-width=".55" opacity=".55">
+      <rect width="22" height="22" fill="#F9D6DE"/>
+      <g fill="none" stroke="#B08A45" stroke-width=".55" opacity=".7">
         <rect x="6" y="6" width="10" height="10"/>
         <rect x="6" y="6" width="10" height="10" transform="rotate(45 11 11)"/>
         <path d="M0 11h3.5M18.5 11H22M11 0v3.5M11 18.5V22"/>
@@ -611,21 +614,21 @@ textarea.input { resize: vertical; min-height: 96px; line-height: 1.5; }
 
     <!-- Arche en fer à cheval de la porte (viewBox 200×360) -->
     <symbol id="door-arch" viewBox="0 0 200 360">
-      <path d="M25 360V150A85 85 0 1 1 175 150V360Z" fill="url(#zellige-door)" stroke="#C9A961" stroke-width="1.4"/>
-      <path d="M34.7 352V144.7A74 74 0 1 1 165.3 144.7V352" fill="none" stroke="#C9A961" stroke-width=".7" opacity=".8"/>
+      <path d="M25 360V150A85 85 0 1 1 175 150V360Z" fill="url(#zellige-door)" stroke="#B08A45" stroke-width="1.4"/>
+      <path d="M34.7 352V144.7A74 74 0 1 1 165.3 144.7V352" fill="none" stroke="#B08A45" stroke-width=".7" opacity=".8"/>
       <g transform="translate(100 98)">
-        <circle r="30" fill="#0B3F31" stroke="#C9A961" stroke-width="1"/>
-        <g fill="#0B3F31" stroke="#C9A961" stroke-width="1">
+        <circle r="30" fill="#F6CBD5" stroke="#B08A45" stroke-width="1"/>
+        <g fill="#F6CBD5" stroke="#B08A45" stroke-width="1">
           <rect x="-20" y="-20" width="40" height="40"/>
           <rect x="-20" y="-20" width="40" height="40" transform="rotate(45)"/>
         </g>
-        <circle r="7" fill="none" stroke="#C9A961" stroke-width=".8"/>
+        <circle r="7" fill="none" stroke="#B08A45" stroke-width=".8"/>
       </g>
-      <rect x="46" y="236" width="108" height="100" fill="#0B3F31" stroke="#C9A961" stroke-width=".9"/>
-      <rect x="52" y="242" width="96" height="88" fill="none" stroke="#C9A961" stroke-width=".5" opacity=".7"/>
-      <path d="M100 262l24 24-24 24-24-24z" fill="none" stroke="#C9A961" stroke-width=".8"/>
-      <path d="M100 274l12 12-12 12-12-12z" fill="#C9A961" opacity=".35"/>
-      <path d="M25 214H175" stroke="#C9A961" stroke-width=".6" opacity=".6"/>
+      <rect x="46" y="236" width="108" height="100" fill="#F6CBD5" stroke="#B08A45" stroke-width=".9"/>
+      <rect x="52" y="242" width="96" height="88" fill="none" stroke="#B08A45" stroke-width=".5" opacity=".7"/>
+      <path d="M100 262l24 24-24 24-24-24z" fill="none" stroke="#B08A45" stroke-width=".8"/>
+      <path d="M100 274l12 12-12 12-12-12z" fill="#B08A45" opacity=".35"/>
+      <path d="M25 214H175" stroke="#B08A45" stroke-width=".6" opacity=".6"/>
     </symbol>
   </defs>
 </svg>
@@ -776,7 +779,7 @@ textarea.input { resize: vertical; min-height: 96px; line-height: 1.5; }
   <!-- ===================================================================
        4. COMPTE À REBOURS
        =================================================================== -->
-  <section class="section section--emerald" id="compte" aria-labelledby="t-compte">
+  <section class="section section--pink" id="compte" aria-labelledby="t-compte">
     <div class="countdown__rosette" aria-hidden="true"><svg><use href="#rosette"/></svg></div>
     <div class="countdown__rosette countdown__rosette--b" aria-hidden="true"><svg><use href="#rosette"/></svg></div>
 
@@ -1101,7 +1104,7 @@ function startParticles() {
   const canvas = document.getElementById("particles");
   const ctx = canvas.getContext("2d");
   const dpr = Math.min(window.devicePixelRatio || 1, 2);
-  const colors = { dust: "201,169,97", petal: ["184,107,75", "214,160,140", "122,46,58"] };
+  const colors = { dust: "201,169,97", petal: ["244,194,206", "232,160,180", "180,88,122"] };
   let W, H, parts = [], raf = null;
 
   function resize() {
